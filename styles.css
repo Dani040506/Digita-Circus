@@ -1,0 +1,381 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #4b1970;
+    color: white;
+}
+
+header{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-content{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(/img/fundo-1.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+
+.logo{
+    width: 75%;
+    animation: logoAnimacao 4s ease-in-out;
+}
+
+@keyframes logoAnimacao {
+
+    0% {
+        transform: translateY(-100px) rotate(-30deg) scale(0.3);
+        opacity: 0;
+    }
+
+    25% {
+        transform: translateY(0) rotate(10deg) scale(1.1);
+        opacity: 1;
+    }
+
+    40% {
+        transform: rotate(-5deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    75% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+    90% {
+        transform: translateY(-10px) rotate(10deg) scale(1.05);
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(-30deg) scale(0.3);
+        opacity: 0;
+    }
+}
+
+#descricao-container {
+    width: 100%;
+    padding: 35px 20px;
+    background: linear-gradient(90deg,rgba(131, 58, 180, 1) 0%, 
+    rgba(253, 29, 29, 1) 50%, rgba(252, 176, 69, 1) 100%);
+}
+
+.descricao {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.poster {
+    width: 380px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.descricao-texto {
+    font-size: 30px;
+    font-weight: bold;
+    text-shadow:
+        1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#personagens-container {
+    width: 100%;
+    min-height: 350px;
+    padding: 30px 20px;
+    background-image: url(/img/fundo-2.jpeg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.personagens {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: end;
+    justify-items: center;
+}
+
+.personagens img {
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.personagens img:hover {
+    transform: scale(1.08);
+}
+
+#episodios-container {
+    width: 100%;
+    min-height: 350px;
+    padding: 30px 25px 50px;
+    background-image: url(/img/fundo-3.jpeg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+#episodios-container h1 {
+    text-align: center;
+    font-size: 30px;
+    color: white;
+    margin-bottom: 25px;
+    font-weight: 900;
+    text-shadow:
+        2px 2px 0 #5c0000,
+        3px 3px 5px rgba(0, 0, 0, 0.6);
+}
+
+#episodios-container ul {
+    max-width: 700px;
+    margin: 0 auto;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px 20px;
+}
+
+#episodios-container li {
+    width: 100%;
+}
+
+.botao-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 8px;
+    color: white;
+    text-decoration: none;
+    background: rgba(80, 0, 0, 0.35);
+    border: 1px solid black;
+    border-radius: 50px;
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.botao-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.04);
+}
+
+.icon {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    border-radius: 50%;
+    background-color: #5882FF;
+    border: 2px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.play-icon {
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid #ff302f;
+    margin-left: 2px;
+}
+
+.label {
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#episodios-container::before,
+#episodios-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50px;
+    height: 100%;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #680000 0px,
+            #b40000 10px,
+            #e51b1b 20px,
+            #730000 30px
+        );
+    z-index: 0;
+}
+
+#episodios-container::before {
+    left: 0;
+    border-radius: 0 40% 40% 0;
+}
+
+#episodios-container::after {
+    right: 0;
+    border-radius: 40% 0 0 40%;
+}
+
+#episodios-container h1,
+#episodios-container ul {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 700px) {
+
+    header {
+        height: 115px;
+    }
+
+    .logo {
+        width: 175px;
+    }
+
+    .descricao {
+        gap: 15px;
+    }
+
+    .poster {
+        width: 130px;
+        height: 190px;
+    }
+
+    .descricao-texto {
+        font-size: 11px;
+        line-height: 1.35;
+    }
+
+    .personagens {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .personagens img {
+        width: 100px;
+        height: 120px;
+    }
+
+    #episodios-container h1 {
+        font-size: 22px;
+    }
+
+    #episodios-container ul {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .botao-link {
+        padding: 5px;
+        gap: 4px;
+    }
+
+    .icon {
+        width: 19px;
+        height: 19px;
+        min-width: 19px;
+    }
+
+    .play-icon {
+        border-top-width: 4px;
+        border-bottom-width: 4px;
+        border-left-width: 6px;
+    }
+
+    .label {
+        font-size: 7px;
+    }
+
+    #episodios-container::before,
+    #episodios-container::after {
+        width: 25px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    header {
+        height: 110px;
+    }
+
+    .logo {
+        width: 160px;
+    }
+
+    #descricao-container {
+        padding: 30px 8px;
+    }
+
+    .descricao {
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .poster {
+        width: 95px;
+        height: 140px;
+    }
+
+    .descricao-texto {
+        font-size: 8px;
+        line-height: 1.35;
+    }
+
+    #personagens-container {
+        padding: 20px 5px;
+    }
+
+    .personagens {
+        gap: 5px;
+    }
+
+    .personagens img {
+        width: 70px;
+        height: 100px;
+    }
+
+    #episodios-container {
+        padding: 20px 10px 40px;
+    }
+
+    #episodios-container h1 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    #episodios-container ul {
+        gap: 6px 8px;
+    }
+
+    .label {
+        font-size: 6px;
+    }
+}
